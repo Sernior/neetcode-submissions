@@ -1,0 +1,28 @@
+class Solution {
+public:
+    int countSubstrings(string s) {
+
+        ptrdiff_t n = ssize(s);
+
+        auto inBound = [&](ptrdiff_t i){
+            return i >= 0 && i < n;
+        };
+
+        int res{};
+
+        auto countPalindromesFromCenter = [&](ptrdiff_t l, ptrdiff_t r){
+            while (inBound(l) && inBound(r) && s[l] == s[r]) {
+                ++res;
+                --l;
+                ++r;
+            }
+        };
+
+        for (ptrdiff_t i = 0; i < n; ++i) {
+            countPalindromesFromCenter(i, i);
+            countPalindromesFromCenter(i, i + 1);
+        }
+
+        return res;
+    }
+};
